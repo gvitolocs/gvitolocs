@@ -1,8 +1,8 @@
-# Draws every card of the profile README into src/: the hand-made ones (hero, links, terminal, workflow) and the ones
-# from live GitHub data (stats, heatmap, months). Run: GH_TOKEN=... python draw.py && python build.py (build.py embeds
-# the fonts). A GitHub Action runs both every night, so the numbers stay current.
+# Draws every card of the profile README into src/: the hand-made ones (hero, links, ecosystem, terminal, workflow) and
+# the ones from live GitHub data (stats, heatmap, months). Run: GH_TOKEN=... python draw.py && python build.py (build.py
+# embeds the fonts). A GitHub Action runs both every night, so the numbers stay current.
 # For local runs without an API token: GH_CAL_JSON=path/to/calendar.json python draw.py
-import datetime as dt, json, math, os, subprocess, urllib.request
+import base64, datetime as dt, json, math, os, subprocess, urllib.request
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from fontTools.ttLib import TTFont
@@ -92,6 +92,15 @@ def w(name, s):
     open(f'src/{name}.svg', 'w').write(s)
 
 
+# ---- project / university marks -------------------------------------------------------------------
+# Every logo goes into an <image> as a base64 data URI of the untouched file: its own colours are never
+# retouched, and because a data URI is an isolated document its ids and <style> rules cannot collide with
+# the ids, classes or CSS of the card around it.
+def icon(name):
+    raw = open(os.path.join('icons', name), 'rb').read()
+    return f'data:{"image/svg+xml" if name.endswith(".svg") else "image/png"};base64,{base64.b64encode(raw).decode()}'
+
+
 # ---- hero -----------------------------------------------------------------------------------------
 NAME = 'Giuseppe'
 chips = [('systems & full-stack', 1), ('Pokoin founder', 0), ('Verus · Kani · TLA+', 0)]
@@ -140,6 +149,38 @@ for name, label, bsub, hot in BTNS:
     tsp = f'<tspan font-weight="400" fill="{sc}" font-size="14" dx="14">{esc(bsub)}</tspan>' if bsub else ''
     w(name, HEAD.format(w=bw, h=46, a=esc(label + (' ' + bsub if bsub else '')), css='') + f'''<rect x="1" y="1" width="{bw-2}" height="44" rx="12" fill="{bg}" stroke="{bd}"/>
 <text x="22" y="29" class="m" font-size="17" font-weight="700" fill="{fg}">{esc(label)}{tsp}</text>
+</svg>''')
+
+# ---- ecosystem: six marks, colours exactly as supplied (1200x236) ---------------------------------
+ECO = [('Pokoin', 'marketplace', 'pokoin.svg'), ('Tmelnik', 'travel app', 'tmelnik-128.png'),
+       ('LucinaNet', 'Rust browser', 'lucinanet.svg'), ('CardRails', 'card scanner', 'cardrails-favicon.svg'),
+       ('CRAFT-IT4SD', 'EU Horizon', 'craftit-asterisk.svg'), ('Aarhus Univ.', 'CS & Eng MSc', 'au-original.png')]
+EW, EY, IY = 170, 70, 86  # tile width, tile top, top of the 56px icon box (centre at IY+28)
+ec_defs, ec = [], []
+for i, (nm, sb, ic) in enumerate(ECO):
+    tx = 48 + i * (EW + 16.8)
+    mx = tx + EW / 2
+    if ic == 'tmelnik-128.png':  # circular crest, clipped to its own circle
+        mark = f'<image href="{icon(ic)}" x="{mx - 28}" y="{IY}" width="56" height="56" clip-path="url(#e{i})"/>'
+        ec_defs.append(f'<clipPath id="e{i}"><circle cx="{mx}" cy="{IY + 28}" r="28"/></clipPath>')
+    elif ic == 'au-original.png':  # dark navy mark on a light pill, so it keeps contrast on the dark card
+        mark = (f'<rect x="{mx - 29}" y="{IY - 1}" width="58" height="58" rx="12" fill="{TXT}"/>'
+                f'<image href="{icon(ic)}" x="{mx - 24}" y="{IY + 4}" width="48" height="48"/>')
+    elif ic == 'pokoin.svg':  # 32x32 pixel coin, nearest-neighbour so the pixels stay square
+        mark = f'<image href="{icon(ic)}" x="{mx - 28}" y="{IY}" width="56" height="56" style="image-rendering:pixelated"/>'
+    else:
+        mark = f'<image href="{icon(ic)}" x="{mx - 28}" y="{IY}" width="56" height="56"/>'
+    nsz, _ = fit(nm, 'SG', 16, 800, EW - 16)
+    ssz, _ = fit(sb, 'JB', 12, 400, EW - 16)
+    ec.append(f'''<g class="up" style="animation-delay:{.1 + i*.07:.2f}s"><rect x="{tx:.1f}" y="{EY}" width="{EW}" height="132" rx="14" fill="{SURF}" stroke="{SOFT}"/>
+{mark}
+<text x="{mx:.1f}" y="{EY + 98}" class="s" font-size="{nsz:.1f}" font-weight="800" fill="{TXT}" text-anchor="middle">{esc(nm)}</text>
+<text x="{mx:.1f}" y="{EY + 118}" class="m" font-size="{ssz:.1f}" fill="{MUT}" text-anchor="middle">{esc(sb)}</text></g>''')
+eco_aria = 'Projects and affiliations: ' + ', '.join(f'{n} ({s})' for n, s, _ in ECO)
+w('ecosystem', HEAD.format(w=1200, h=236, a=esc(eco_aria), css='') + '<defs>' + ''.join(ec_defs) + '</defs>'
+  + DOTS + card(1200, 236) + f'''
+<text x="48" y="44" class="m up" font-size="14" font-weight="600" fill="{AC}" letter-spacing=".5">{esc(clip('ECOSYSTEM · PROJECTS & AFFILIATIONS', 900, 'JB', 14, 600, .5))}</text>
+{''.join(ec)}
 </svg>''')
 
 # ---- terminal -------------------------------------------------------------------------------------
@@ -282,21 +323,23 @@ w('months', HEAD.format(w=1200, h=370, a=esc(f'Contributions per month over the 
 # ---- project showcase (two columns, 580x230) ------------------------------------------------------
 PROJECTS = [
     ('card-pokoin', 'POKOIN · MARKETPLACE', '26 ms', 'median feed', .58,
-     '52.9M price rows · 118 Verus obligations · Rust + k3s', 'visit →'),
+     '52.9M price rows · 118 Verus obligations · Rust + k3s', 'visit →', 'pokoin.svg'),
     ('card-lucina', 'LUCINAOS · RUST KERNEL', '42', 'Verus proof sets', .44,
-     '~690 planted bugs rejected · 21 TLA+ configs', 'repo →'),
+     '~690 planted bugs rejected · 21 TLA+ configs', 'repo →', ''),
 ]
-for name, header, big, blurb, bar, caption, pill in PROJECTS:
+for name, header, big, blurb, bar, caption, pill, ic in PROJECTS:
     bw = max(8, 484 * bar)
-    head_t = clip(header, 360, 'JB', 14, 600, .5)
-    cap_t = clip(caption, 508, 'JB', 14)
     pw = tw(pill, 'JB', 15, 700) + 32
     ppx = 532 - pw
+    mark = (f'<image href="{icon(ic)}" x="48" y="38" width="36" height="36" style="image-rendering:pixelated"/>' if ic else '')
+    hdr = 96 if ic else 48  # the header starts after the mark when there is one
+    head_t = clip(header, ppx - hdr - 16, 'JB', 14, 600, .5)
+    cap_t = clip(caption, 508, 'JB', 14)
     bigsz = min(64, 64 * 500 / max(tw(big, 'SG', 64, 800, -2.4) + 14 + tw(blurb, 'JB', 18), 1))
     w(name, HEAD.format(w=580, h=230, a=esc(f'{name.split("-")[1].title()}: {big} {blurb}. {caption}'),
       css='.bar{transform-box:fill-box;transform-origin:left;animation:gr 1.2s cubic-bezier(.2,.8,.2,1) .4s both}@keyframes gr{from{transform:scaleX(0)}}')
       + DOTS + card(580, 230) + f'''
-<text x="48" y="60" class="m up" font-size="14" font-weight="600" fill="{MUT}" letter-spacing=".5">{esc(head_t)}</text>
+{mark}<text x="{hdr}" y="60" class="m up" font-size="14" font-weight="600" fill="{MUT}" letter-spacing=".5">{esc(head_t)}</text>
 <text x="46" y="128" class="s up" font-size="{bigsz:.1f}" font-weight="800" letter-spacing="-2.4" fill="{TXT}" style="animation-delay:.1s">{esc(big)}<tspan class="m" font-size="18" font-weight="400" letter-spacing="0" fill="{MUT}" dx="14">{esc(blurb)}</tspan></text>
 <rect x="48" y="152" width="484" height="10" rx="5" fill="{DOT}"/><rect x="48" y="152" width="{bw:.1f}" height="10" rx="5" fill="{AC}" class="bar"/>
 <text x="48" y="194" class="m" font-size="14" fill="{SUB}">{esc(cap_t)}</text>

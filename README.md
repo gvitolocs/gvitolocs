@@ -7,6 +7,8 @@
   <a href="https://hypemeter-beta.vercel.app"><img src="img/btn-hypemeter.svg" height="40" alt="Hypemeter live app"></a>
 </p>
 
+<img src="img/ecosystem.svg" width="100%" alt="Projects and affiliations: Pokoin, Tmelnik, LucinaNet, CardRails, CRAFT-IT4SD, Aarhus University">
+
 <img src="img/stats.svg" width="100%" alt="My GitHub numbers">
 
 <p>
