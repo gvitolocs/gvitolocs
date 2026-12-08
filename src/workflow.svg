@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="Systems and formal verification work: build from scratch, prove the core. Model in TLA+ and Stateright, build in Rust and TypeScript, prove invariants with Verus, fuzz with Kani harnesses, ship on k3s and Postgres, benchmark at 26 ms and 284 requests per second.">
+<style>
+/*FONTS*/
+.s{font-family:'SG',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.m{font-family:'JB',ui-monospace,SFMono-Regular,Menlo,monospace}
+.up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.sw{fill:none;stroke:#5ce1e6;stroke-width:2;stroke-linecap:round;stroke-dasharray:113 483;animation:sw 3.6s linear infinite}@keyframes sw{to{stroke-dashoffset:-596}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#162428"/></pattern></defs><rect width="1200" height="440" rx="22" fill="#0b1214"/><rect width="1200" height="440" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="1199" height="439" rx="21.5" fill="none" stroke="#1f343a"/>
+<text x="48" y="64" class="m up" font-size="14" font-weight="600" fill="#7ea3a3" letter-spacing=".5">SYSTEMS &amp; FORMAL VERIFICATION · AARHUS, DENMARK</text>
+<text x="48" y="122" class="s up" font-size="42" font-weight="800" letter-spacing="-1.4" fill="#eef9f8" style="animation-delay:.08s">Build from scratch, <tspan fill="#5ce1e6">prove the core</tspan></text>
+<text x="48" y="168" class="s up" font-size="19" fill="#b4d1d0" style="animation-delay:.16s">From Rust kernels and browsers to production marketplaces and embedded tooling —</text>
+<text x="48" y="196" class="s up" font-size="19" fill="#b4d1d0" style="animation-delay:.2s">every critical invariant is modeled and checked before it ships.</text>
+<g class="up" style="animation-delay:0.20s"><rect x="48.0" y="248" width="170" height="140" rx="14" fill="#111c20" stroke="#1f343a"/>
+<rect x="49.0" y="249" width="168" height="138" rx="13" class="sw" style="animation-delay:0.00s"/>
+<text x="64.0" y="282" class="m" font-size="13" font-weight="600" fill="#5e8384">01</text>
+<text x="64.0" y="316" class="s" font-size="22.0" font-weight="800" letter-spacing="-.4" fill="#eef9f8">Model</text>
+<text x="64.0" y="346" class="m" font-size="13.0" fill="#7ea3a3">TLA+ &amp; Stateright</text>
+<rect x="64.0" y="362" width="113" height="3" rx="1.5" fill="#5ce1e6"/></g><g class="up" style="animation-delay:0.29s"><rect x="234.8" y="248" width="170" height="140" rx="14" fill="#111c20" stroke="#1f343a"/>
+<rect x="235.8" y="249" width="168" height="138" rx="13" class="sw" style="animation-delay:-27.59s"/>
+<text x="250.8" y="282" class="m" font-size="13" font-weight="600" fill="#5e8384">02</text>
+<text x="250.8" y="316" class="s" font-size="22.0" font-weight="800" letter-spacing="-.4" fill="#eef9f8">Build</text>
+<text x="250.8" y="346" class="m" font-size="13.0" fill="#7ea3a3">Rust &amp; TypeScript</text>
+<rect x="250.8" y="362" width="113" height="3" rx="1.5" fill="#5ce1e6"/></g><g class="up" style="animation-delay:0.38s"><rect x="421.6" y="248" width="170" height="140" rx="14" fill="#111c20" stroke="#1f343a"/>
+<rect x="422.6" y="249" width="168" height="138" rx="13" class="sw" style="animation-delay:-55.18s"/>
+<text x="437.6" y="282" class="m" font-size="13" font-weight="600" fill="#5e8384">03</text>
+<text x="437.6" y="316" class="s" font-size="22.0" font-weight="800" letter-spacing="-.4" fill="#eef9f8">Prove</text>
+<text x="437.6" y="346" class="m" font-size="13.0" fill="#7ea3a3">Verus invariants</text>
+<rect x="437.6" y="362" width="113" height="3" rx="1.5" fill="#5ce1e6"/></g><g class="up" style="animation-delay:0.47s"><rect x="608.4" y="248" width="170" height="140" rx="14" fill="#111c20" stroke="#1f343a"/>
+<rect x="609.4" y="249" width="168" height="138" rx="13" class="sw" style="animation-delay:-82.77s"/>
+<text x="624.4000000000001" y="282" class="m" font-size="13" font-weight="600" fill="#5e8384">04</text>
+<text x="624.4000000000001" y="316" class="s" font-size="22.0" font-weight="800" letter-spacing="-.4" fill="#eef9f8">Fuzz</text>
+<text x="624.4000000000001" y="346" class="m" font-size="13.0" fill="#7ea3a3">Kani harnesses</text>
+<rect x="624.4000000000001" y="362" width="113" height="3" rx="1.5" fill="#5ce1e6"/></g><g class="up" style="animation-delay:0.56s"><rect x="795.2" y="248" width="170" height="140" rx="14" fill="#111c20" stroke="#1f343a"/>
+<rect x="796.2" y="249" width="168" height="138" rx="13" class="sw" style="animation-delay:-110.36s"/>
+<text x="811.2" y="282" class="m" font-size="13" font-weight="600" fill="#5e8384">05</text>
+<text x="811.2" y="316" class="s" font-size="22.0" font-weight="800" letter-spacing="-.4" fill="#eef9f8">Ship</text>
+<text x="811.2" y="346" class="m" font-size="13.0" fill="#7ea3a3">k3s &amp; Postgres</text>
+<rect x="811.2" y="362" width="113" height="3" rx="1.5" fill="#5ce1e6"/></g><g class="up" style="animation-delay:0.65s"><rect x="982.0" y="248" width="170" height="140" rx="14" fill="#111c20" stroke="#1f343a"/>
+<rect x="983.0" y="249" width="168" height="138" rx="13" class="sw" style="animation-delay:-137.95s"/>
+<text x="998.0" y="282" class="m" font-size="13" font-weight="600" fill="#5e8384">06</text>
+<text x="998.0" y="316" class="s" font-size="22.0" font-weight="800" letter-spacing="-.4" fill="#eef9f8">Bench</text>
+<text x="998.0" y="346" class="m" font-size="13.0" fill="#7ea3a3">26 ms · 284 req/s</text>
+<rect x="998.0" y="362" width="113" height="3" rx="1.5" fill="#5ce1e6"/></g>
+<text x="1152" y="420" class="m" font-size="15" font-weight="700" fill="#5ce1e6" text-anchor="end">github.com/gvitolocs →</text>
+</svg>
