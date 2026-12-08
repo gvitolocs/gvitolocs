@@ -1,20 +1,23 @@
-## Hey there! 🤘
+<a href="https://gvitolo.me"><img src="img/hero.svg" width="100%" alt="Hi, I'm Giuseppe. Computer Engineering MSc in Aarhus. Building Pokoin, LucinaOS and verified Rust systems."></a>
 
-I'm **Giuseppe**, a developer based in Aarhus, Denmark.
+<p align="center">
+  <a href="https://gvitolo.me"><img src="img/btn-site.svg" height="40" alt="gvitolo.me"></a>
+  <a href="https://pokoin.com"><img src="img/btn-pokoin.svg" height="40" alt="pokoin.com marketplace"></a>
+  <a href="https://www.linkedin.com/in/gvitolocs/"><img src="img/btn-linkedin.svg" height="40" alt="LinkedIn gvitolocs"></a>
+  <a href="https://hypemeter-beta.vercel.app"><img src="img/btn-hypemeter.svg" height="40" alt="Hypemeter live app"></a>
+</p>
 
-I'm studying a master's in Computer Engineering at Aarhus University.
+<img src="img/stats.svg" width="100%" alt="My GitHub numbers">
 
-If an idea pops into my head, chances are I'll try to build it and ship it.
+<p>
+  <a href="https://pokoin.com"><img src="img/card-pokoin.svg" width="49%" alt="Pokoin: 26 ms median feed, visit"></a>
+  <a href="https://github.com/gvitolocs/lucina"><img src="img/card-lucina.svg" width="49%" alt="LucinaOS: 42 Verus proof sets, repo"></a>
+</p>
 
-I've made things around Pokémon cards, travel projects, personal sites, wallets, and random ideas that were too fun not to try.
+<img src="img/heatmap.svg" width="100%" alt="Contributions per day, last 6 months">
+<img src="img/months.svg" width="100%" alt="Contributions per month, last 12 months">
+<img src="img/terminal.svg" width="100%" alt="whoami and what I'm building now">
 
-I've got a bunch of repos, but a couple I like are [Pokoin](https://pokoin.com) and [Hypemeter](https://hypemeter-beta.vercel.app).
+<a href="https://github.com/gvitolocs"><img src="img/workflow.svg" width="100%" alt="Build from scratch, prove the core: model, build, prove, fuzz, ship, bench"></a>
 
-If you want to see what I'm building, check out my pinned projects below.
-
-### Fun Facts
-
-- I like building things from scratch
-- Pokémon and card projects keep showing up in my repos
-- I enjoy turning random ideas into real projects
-- Hobbies: coding, learning new tech, and building things
+<p align="center"><sub>Drawn in Miku light blue · numbers redrawn every night by a GitHub Action · <a href="https://gvitolo.me">gvitolo.me</a></sub></p>
