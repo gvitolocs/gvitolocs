@@ -9,7 +9,9 @@ os.makedirs('img', exist_ok=True)
 
 
 def face(name, text):
-    f = TTFont(os.path.join(MEDIA, FONTS[name]))
+    # recalcTimestamp=False keeps head.modified at the source value; otherwise every run stamps the current time in and
+    # the nightly action commits a diff even when nothing was redrawn.
+    f = TTFont(os.path.join(MEDIA, FONTS[name]), recalcTimestamp=False)
     s = subset.Subsetter(subset.Options(flavor='woff2', layout_features=['kern']))
     s.populate(text=text)
     s.subset(f)
