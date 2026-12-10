@@ -22,4 +22,4 @@
 
 <a href="https://github.com/gvitolocs"><img src="img/workflow.svg" width="100%" alt="Build from scratch, prove the core: model, build, prove, fuzz, ship, bench"></a>
 
-<p align="center"><sub>Drawn in Miku light blue · numbers redrawn every night by a GitHub Action · <a href="https://gvitolo.me">gvitolo.me</a></sub></p>
+<p align="center"><sub> <a href="https://gvitolo.me">gvitolo.me</a></sub></p>
