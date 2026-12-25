@@ -33,7 +33,7 @@
 <text x="925.5" y="100.0" class="m up" font-size="14" font-weight="600" fill="#5ce1e6" text-anchor="middle" style="animation-delay:1.04s">2,876</text>
 <text x="925.5" y="326" class="m" font-size="14" fill="#7ea3a3" text-anchor="middle">Oct</text><rect x="985.0" y="134.7" width="66" height="165.3" rx="6" fill="#1f343a" class="bar" style="animation-delay:0.70s"/>
 <text x="1018.0" y="124.7" class="m up" font-size="14" font-weight="600" fill="#b4d1d0" text-anchor="middle" style="animation-delay:1.10s">2,502</text>
-<text x="1018.0" y="326" class="m" font-size="14" fill="#7ea3a3" text-anchor="middle">Nov</text><rect x="1077.5" y="149.0" width="66" height="151.0" rx="6" fill="#1f343a" class="bar" style="animation-delay:0.76s"/>
-<text x="1110.5" y="139.0" class="m up" font-size="14" font-weight="600" fill="#b4d1d0" text-anchor="middle" style="animation-delay:1.16s">2,285</text>
+<text x="1018.0" y="326" class="m" font-size="14" fill="#7ea3a3" text-anchor="middle">Nov</text><rect x="1077.5" y="147.9" width="66" height="152.1" rx="6" fill="#1f343a" class="bar" style="animation-delay:0.76s"/>
+<text x="1110.5" y="137.9" class="m up" font-size="14" font-weight="600" fill="#b4d1d0" text-anchor="middle" style="animation-delay:1.16s">2,303</text>
 <text x="1110.5" y="326" class="m" font-size="14" fill="#7ea3a3" text-anchor="middle">Dec</text><text x="1110.5" y="346" class="m" font-size="12" fill="#5e8384" text-anchor="middle">so far</text>
 </svg>
